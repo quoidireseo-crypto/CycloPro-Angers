@@ -1,0 +1,243 @@
+/* WP Sheets Sync — Admin Styles */
+
+:root {
+    --wpss-primary:     #1a73e8;
+    --wpss-primary-dk:  #1557b0;
+    --wpss-success:     #188038;
+    --wpss-error:       #c5221f;
+    --wpss-warning:     #e37400;
+    --wpss-border:      #dadce0;
+    --wpss-bg:          #f8f9fa;
+    --wpss-radius:      8px;
+    --wpss-shadow:      0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+}
+
+/* ── Layout ── */
+.wpss-wrap { max-width: 1200px; }
+
+.wpss-page-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px !important;
+    margin-bottom: 20px !important;
+}
+.wpss-page-title .dashicons {
+    color: var(--wpss-primary);
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+}
+
+.wpss-header-actions { margin-bottom: 24px; }
+
+.wpss-editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .wpss-editor-layout { grid-template-columns: 1fr; }
+}
+
+/* ── Card / Box ── */
+.wpss-box {
+    background: #fff;
+    border: 1px solid var(--wpss-border);
+    border-radius: var(--wpss-radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--wpss-shadow);
+}
+.wpss-box h2 { margin-top: 0; font-size: 16px; border-bottom: 1px solid var(--wpss-border); padding-bottom: 12px; }
+.wpss-box h3 { margin-top: 0; font-size: 14px; }
+
+.wpss-box-danger { border-left: 4px solid var(--wpss-error); }
+.wpss-info-box   { background: var(--wpss-bg); }
+.wpss-help-box ol{ padding-left: 18px; }
+.wpss-tips { padding-left: 18px; list-style: disc; }
+.wpss-tips li { margin-bottom: 6px; }
+
+/* ── Dashboard cards ── */
+.wpss-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+}
+
+.wpss-card {
+    background: #fff;
+    border: 1px solid var(--wpss-border);
+    border-radius: var(--wpss-radius);
+    padding: 20px;
+    box-shadow: var(--wpss-shadow);
+    transition: box-shadow .2s;
+}
+.wpss-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+
+.wpss-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.wpss-card-title { margin: 0; font-size: 16px; }
+
+.wpss-badge {
+    background: var(--wpss-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.wpss-card-meta {
+    color: #5f6368;
+    font-size: 13px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.wpss-card-id {
+    font-size: 12px;
+    color: #80868b;
+    word-break: break-all;
+    margin-bottom: 16px;
+}
+.wpss-card-id a { text-decoration: none; color: inherit; }
+.wpss-card-id a:hover { color: var(--wpss-primary); }
+
+.wpss-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.wpss-card-actions .button { display: flex; align-items: center; gap: 4px; }
+
+/* ── Quick actions ── */
+.wpss-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.wpss-quick-actions .button { display: flex; align-items: center; gap: 6px; }
+
+/* ── Empty state ── */
+.wpss-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: #fff;
+    border: 2px dashed var(--wpss-border);
+    border-radius: var(--wpss-radius);
+}
+.wpss-empty-state .dashicons {
+    font-size: 56px;
+    width: 56px;
+    height: 56px;
+    color: #dadce0;
+    display: block;
+    margin: 0 auto 16px;
+}
+.wpss-empty-state h2 { color: #5f6368; }
+.wpss-empty-state p  { color: #80868b; }
+
+/* ── Column manager ── */
+.wpss-column-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.wpss-column-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--wpss-border);
+    border-radius: var(--wpss-radius);
+    overflow: hidden;
+}
+.wpss-column-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f3f4;
+    background: #fff;
+    cursor: default;
+}
+.wpss-column-item:last-child { border-bottom: none; }
+.wpss-column-item:hover { background: #f8f9fa; }
+
+.wpss-drag-handle {
+    color: #bdc1c6;
+    cursor: grab;
+    flex-shrink: 0;
+}
+.wpss-drag-handle:active { cursor: grabbing; }
+
+.wpss-col-label { flex: 1; }
+.wpss-col-key-input { flex: 1; }
+.wpss-col-key {
+    font-size: 11px;
+    color: #80868b;
+    font-family: monospace;
+    background: #f1f3f4;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.wpss-col-placeholder {
+    height: 44px;
+    background: #e8f0fe;
+    border: 2px dashed var(--wpss-primary);
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+/* ── Status / Feedback ── */
+.wpss-card-status,
+.wpss-feedback {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+}
+.wpss-card-status.wpss-loading,
+.wpss-feedback.wpss-loading  { display: flex; background: #e8f0fe; color: var(--wpss-primary); }
+.wpss-card-status.wpss-success,
+.wpss-feedback.wpss-success  { display: flex; background: #e6f4ea; color: var(--wpss-success); }
+.wpss-card-status.wpss-error,
+.wpss-feedback.wpss-error    { display: flex; background: #fce8e6; color: var(--wpss-error); }
+
+.wpss-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: wpss-spin .7s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes wpss-spin { to { transform: rotate(360deg); } }
+
+/* ── Auth status ── */
+.wpss-status-connected    { color: var(--wpss-success); display: flex; align-items: center; gap: 5px; }
+.wpss-status-disconnected { color: var(--wpss-error);   display: flex; align-items: center; gap: 5px; }
+
+/* ── Misc ── */
+.button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+}
